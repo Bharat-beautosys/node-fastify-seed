@@ -1,0 +1,46 @@
+{
+  "name": "blockchain_project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "typeorm": "ts-node ./node_modules/typeorm/cli",
+    "migration:create": "pnpm run _migration:create --",
+    "_migration:create": "node -e \"const [,name]=process.argv; const ts=Date.now(); const { execSync } = require('child_process'); const cmd=`pnpm exec ts-node ./node_modules/typeorm/cli migration:create src/migrations/${name}${ts}`; console.log('> '+cmd); execSync(cmd, { stdio: 'inherit' });\"",
+    "migration:generate": "npm run typeorm -- migration:generate src/migrations/InitSchema -d src/db/data-source.ts",
+    "migration:run": "npm run typeorm -- migration:run -d src/db/data-source.ts",
+    "migration:revert": "npm run typeorm -- migration:revert -d src/db/data-source.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.11.0",
+  "dependencies": {
+    "@fastify/mongodb": "^9.0.2",
+    "@fastify/rate-limit": "^10.3.0",
+    "dotenv": "^17.2.2",
+    "fastify": "^5.5.0",
+    "fastify-cors": "^6.1.0",
+    "fastify-helmet": "^7.1.0",
+    "fastify-mongodb": "^4.2.0",
+    "fastify-plugin": "^5.0.1",
+    "ioredis": "^5.7.0",
+    "mongodb": "^6.19.0",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.26"
+  },
+  "devDependencies": {
+    "@types/mongodb": "^4.0.7",
+    "@types/node": "^24.3.0",
+    "@types/pg": "^8.15.5",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}
